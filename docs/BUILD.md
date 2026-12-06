@@ -235,6 +235,9 @@ See [THIRD_PARTY_DATA.md](THIRD_PARTY_DATA.md) for the exact source and checksum
 
 ## Target-side development
 
+Before building for AXIS OS 13, set the manifest vendor values for Developer Mode or signing as described in the
+[installation instructions](../README.md#install). The EAP built by this repository is unsigned.
+
 After installing the EAP, the normal production path is to start **ACAP Quake II** from the Axis application interface.
 
 For manual development on the device, stop the ACAP first and run:

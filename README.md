@@ -16,9 +16,9 @@
   <tr>
     <td align="center">
       <strong>⚠️ UNOFFICIAL APP ⚠️</strong><br/>
-      Install a signed ACAP package, or enable unsigned installation for development.<br/>
-      Unsigned packages require <strong>Allow unsigned apps</strong> on AXIS OS 12.11,
-      or <strong>Developer Mode</strong> on AXIS OS 13.
+      The build produces an unsigned ACAP package.<br/>
+      AXIS OS 13 requires a signed package or Developer Mode, with matching manifest vendor values.<br/>
+      See the installation instructions below.
     </td>
   </tr>
 </table>
@@ -81,7 +81,20 @@ For build details, individual targets, and development workflows, see [docs/BUIL
 
 ## Install
 
-Install the generated ACAP package from the Axis device web interface under **Apps**, then start **ACAP Quake II**.
+`make acap` produces an unsigned `.eap` file. The `vendor` and `vendorId` values in
+`manifest.json` are placeholders.
+
+- On AXIS OS 12.11, enable **Allow unsigned apps** on the Apps page to install the unsigned package.
+- On AXIS OS 13, for development, [request and install the Developer Mode ACAP][developer-mode] for your device.
+  Find its `vendorId` on the Developer Mode application's page.
+  Set `acapPackageConf.setup.vendorId` in `manifest.json` to that exact value and rebuild with `make acap`.
+  The device rejects an unsigned package whose `vendorId` does not match the Developer Mode ACAP.
+- To install a signed package, obtain your `vendor` and `vendorId` values from
+  [Axis application signing][application-signing]. Set both values in `manifest.json`,
+  rebuild with `make acap`, submit the resulting `.eap` for signing, and install the signed file returned by Axis.
+
+Install the prepared `.eap` from the Axis device web interface under **Apps**, then
+start **ACAP Quake II**.
 
 Starting the ACAP launches Quake II directly.
 
@@ -123,15 +136,16 @@ More info [here](https://www.axis.com/developer-community/open-source/acap).
 
 ### Q: Why does it not install?
 
-**A:** Install a [signed ACAP package](https://www.axis.com/support/acap-signing), or allow unsigned installation:
-
-- On AXIS OS 12.11, enable **Allow unsigned apps** on the Apps page.
-- On AXIS OS 13, unsigned installation requires [Developer Mode][developer-mode] for your device.
+**A:** Follow the [installation instructions](#install) for your AXIS OS version.
+On AXIS OS 13, an unsigned package requires Developer Mode and a matching `vendorId`,
+a signed package requires the `vendor` and `vendorId` assigned by Axis.
 
 Also ensure that the application matches the device architecture.
 
 [developer-mode]:
-  https://developer.axis.com/acap/13-alpha/get-started/set-up-developer-environment/set-up-device-advanced/
+  https://developer.axis.com/acap/get-started/set-up-developer-environment/set-up-device-advanced/
+[application-signing]:
+  https://developer.axis.com/acap/how-to-guides/service-portal/acap-application-signing/
 
 ### Q: Why am I not hearing any sounds?
 
